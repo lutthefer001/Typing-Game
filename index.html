@@ -14,11 +14,12 @@
         margin: 0;
         padding: 0;
         box-sizing: border-box;
+        user-select: none;
       }
 
       body {
         height: 100vh;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(50deg, #00e1ff 10%, #8000ff 50%);
         font-family: Arial, sans-serif;
         overflow: hidden;
       }
@@ -40,7 +41,7 @@
       }
 
       .lives {
-        color: #ff4757;
+        color:#8000ff;
         font-size: 22px;
         margin-bottom: 10px;
         display: block;
@@ -48,18 +49,18 @@
       }
 
       .score {
-        color: #2ed573;
+        color: #1900ff;
         font-size: 22px;
         display: block;
         width: 100%;
       }
 
       .lives #lives {
-        color: #ff4757;
+        color: #8c00ff;
       }
 
       .score #score {
-        color: #2ed573;
+        color: #1900ff;
       }
 
       span {
@@ -69,7 +70,7 @@
         border: 2px solid #fff;
         padding: 8px 12px;
         color: white;
-        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        background: linear-gradient(230deg, #00e1ff 10%, #a200ff 50%);
         border-radius: 8px;
         font-size: 20px;
         font-weight: bold;
@@ -153,8 +154,8 @@
   </head>
   <body>
     <div class="game-info">
-      <div class="lives">❤️ Jonlar: <strong id="lives">10</strong></div>
-      <div class="score">🎯 Bal: <strong id="score">0</strong></div>
+      <div class="lives">💜 Jonlar: <strong id="lives">10</strong></div>
+      <div class="score">🌌 Bal: <strong id="score">0</strong></div>
     </div>
 
     <div class="instructions">
@@ -183,7 +184,6 @@
       let gameRunning = true;
       let fallingLetters = [];
 
-      // DOM elementlarini olish
       let livesElement = document.getElementById("lives");
       let scoreElement = document.getElementById("score");
       let gameOverScreen = document.getElementById("gameOverScreen");
@@ -201,21 +201,15 @@
         harflar.appendChild(span);
         span.style.left = Math.random() * (window.innerWidth - 60) + "px";
 
-        // Harfni massivga qo'shish
         fallingLetters.push(span);
 
-        // Harfga click event qo'shish
         span.addEventListener("click", function () {
           removeHarf(span);
         });
-
-        // Animatsiya tugagandan keyin harfni tekshirish
         setTimeout(() => {
           if (span.parentNode && !span.classList.contains("clicked")) {
-            // Harf yerga tushdi - jon yo'qotish
             loseLife();
             span.remove();
-            // Harfni massivdan olib tashlash
             let index = fallingLetters.indexOf(span);
             if (index > -1) {
               fallingLetters.splice(index, 1);
@@ -231,7 +225,6 @@
         score += 10;
         updateScore();
 
-        // Harfni massivdan olib tashlash
         let index = fallingLetters.indexOf(span);
         if (index > -1) {
           fallingLetters.splice(index, 1);
@@ -268,7 +261,6 @@
         finalScoreElement.textContent = score;
         gameOverScreen.style.display = "block";
 
-        // Barcha tushayotgan harflarni tozalash
         let spans = document.querySelectorAll("span");
         spans.forEach((elem) => {
           elem.remove();
@@ -285,20 +277,16 @@
         updateScore();
         gameOverScreen.style.display = "none";
 
-        // Barcha harflarni tozalash
         let spans = document.querySelectorAll("span");
         spans.forEach((elem) => {
           elem.remove();
         });
       }
-
-      // Klaviatura hodisasi
       document.addEventListener("keydown", function (event) {
         if (!gameRunning) return;
 
         let pressedKey = event.key.toLowerCase();
 
-        // Tushayotgan harflar orasida mos harfni topish
         for (let i = fallingLetters.length - 1; i >= 0; i--) {
           let letter = fallingLetters[i];
           if (
@@ -306,13 +294,12 @@
             !letter.classList.contains("clicked")
           ) {
             removeHarf(letter);
-            break; // Faqat birinchi topilgan harfni olib tashlash
+            break;
           }
         }
       });
 
-      // O'yinni boshlash
-      let gameInterval = setInterval(yangiHarf, 2000);
+      let gameInterval = setInterval(yangiHarf, 1000);
     </script>
   </body>
 </html>
